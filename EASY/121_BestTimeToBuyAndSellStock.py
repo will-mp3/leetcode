@@ -7,19 +7,16 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
 """
 
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        l, r = 0, 1 # left and right pointers
-        maxP = 0 # max profit
+    def maxProfit(self, prices: list[int]) -> int:
+        l, r = 0, 0
+        res = 0
 
         while r < len(prices):
-            if prices[l] < prices[r]:
-                profit = prices[r] - prices[l]
-                maxP = max(maxP, profit)
-            else:
+            res = max(res, prices[r] - prices[l])
+            if prices[r] < prices[l]:
                 l = r
             r += 1
-        
-        return maxP
+        return res
 
 """
 to solve this problem we wanted to make use of two pointers and a variable tracking our max profit.
