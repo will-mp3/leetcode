@@ -6,20 +6,19 @@ Return the length of the longest substring containing the same letter you can ge
 
 class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
-        count = {}
+        count = defaultdict(int)
         res = 0
 
         l = 0
         for r in range(len(s)):
-            count[s[r]] = 1 + count.get(s[r], 0) # increment count for character at position r by 1, default 0 if it is not in the hash map yet
+            count[s[r]] += 1
 
-            # check if window is not valid: length of window - most frequent character 
             while (r - l + 1) - max(count.values()) > k:
                 count[s[l]] -= 1
                 l += 1
 
-            res = max(res, r - l + 1) # max between current result and current window
-
+            res = max(res, r - l + 1)
+        
         return res
 
 """
