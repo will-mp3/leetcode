@@ -4,23 +4,21 @@ compute how much water it can trap after raining.
 """
 
 class Solution:
-    def trap(self, height: List[int]) -> int:
-        if not height: return 0
-
-        l, r = 0, len(height) - 1
-        leftMax, rightMax = height[l], height[r]
+    def trap(self, height: list[int]) -> int:
+        n = len(height)
+        l, r = 0, n - 1
+        maxL, maxR = height[l], height[r]
         res = 0
 
         while l < r:
-            if leftMax < rightMax: # shift left pointer
+            if maxL < maxR:
                 l += 1
-                leftMax = max(leftMax, height[l])
-                res += leftMax - height[l] # this will never be negative
-
-            else: # leftMax > rightMax - shift right pointer
+                maxL = max(maxL, height[l])
+                res += maxL - height[l]
+            else:
                 r -= 1
-                rightMax = max(rightMax, height[r])
-                res += rightMax - height[r]
+                maxR = max(maxR, height[r])
+                res += maxR - height[r]
         
         return res
 
