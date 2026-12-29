@@ -19,10 +19,9 @@ class Solution:
         return res
 
 """
-to solve this problem we wanted to make use of two pointers and a variable tracking our max profit.
-iterate through the list, first checking if the left pointer is less than the right pointer (profitable).
-if so: calculate the profit from the current buy and sell points (left and right) and compare it to the current max profit.
-if left is greater than right, reset the pointers to equal eachother.
-finish the loop incrementing the right pointer by 1.
-this solution runs in O(n) linear time.
+This solution uses two pointers, where l is the day with the lowest price seen so far (the best day to buy) and r is the day being considered for selling.
+For each r, the profit from buying on day l and selling on day r is compared to the best profit found so far.
+If the price on day r is lower than the price on day l, l moves to r, since buying at the lower price is better for every later selling day.
+Since res starts at 0, negative profits are ignored and 0 is returned when no profit is possible.
+The time complexity is O(n), since r passes through the list once, and the space complexity is O(1).
 """
