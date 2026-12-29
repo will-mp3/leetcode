@@ -22,14 +22,14 @@ class Solution:
         return res
 
 """
-this solution is another example of a sliding window problem.
-to solve this problem we first initiate a hash map to keep track of the count for all 26 english characters as well as our left/right pointers.
-the way the logic works is we go through the array of characters, counting how many of each there are and saving them in our hash map.
-while our window is equal to (or greater than) the count of the most common character plus the k value, we know its valid.
-for example: if our window is currently five characters long, we can make 2 replacements (k = 2), and we have 3 'B' characters, its valid.
-now if it grew to six characters and went from [A,B,B,A,B] to [A,B,B,A,B,A] it would be invalid (3 + 2 = 5 !>= 6).
-we continue checking this equation, and if it ever fails we move our left pointer until it is once again true, 
-decrementing the count of characters we remove.
-we then calculate the result based on the max of the current result and the current window size.
-this solution runs in O(n) linear time.
+this solution uses a sliding window with a defaultdict counting how often each character appears inside the window.
+a window is valid when the characters that are not the most frequent one can all be replaced, which means
+(window length) - (count of the most frequent character) <= k.
+we move the right pointer one character at a time and increment that character's count.
+if the window becomes invalid, we shrink it from the left, decrementing the count of each character we drop, until it is valid again.
+after each step the window is valid, so we update res with the max of res and the current window size.
+for example, with k = 2 the window [A,B,B,A,B] is valid (5 - 3 = 2), but growing it to [A,B,B,A,B,A] makes it invalid (6 - 3 = 3 > 2),
+so we move the left pointer until the window is valid again.
+time complexity is O(n): each pointer moves at most n times, and max(count.values()) scans at most 26 keys since s is uppercase English letters.
+space complexity is O(1), since the count map holds at most 26 entries.
 """
