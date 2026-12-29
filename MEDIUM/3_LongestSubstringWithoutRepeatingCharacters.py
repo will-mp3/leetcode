@@ -4,16 +4,13 @@ Given a string s, find the length of the longest substring without duplicate cha
 
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        charSet = set()
-        l = 0
+        q = deque()
         res = 0
-
-        for r in range(len(s)):
-            while s[r] in charSet: # remove left pointer values into s[r] is out of the charSet
-                charSet.remove(s[l])
-                l += 1
-            charSet.add(s[r])
-            res = max(res, r - l + 1)
+        for c in s:
+            while c in q:
+                q.popleft()
+            q.append(c)
+            res = max(res, len(q))
 
         return res
 
