@@ -23,3 +23,13 @@ class Solution:
                 return True
         
         return False
+
+"""
+Two strings are permutations of each other exactly when their character counts match.
+This solution counts the characters of s1 in map1, then slides a window of length len(s1) across s2, tracking the window's counts in map2.
+Before adding s2[r], if the window is already full, the leftmost character's count is decremented and l moves forward.
+Counts that reach 0 are deleted, since a leftover key with a value of 0 would make the maps unequal even when the counts match.
+If the maps are equal at any point, the window is a permutation of s1 and we return True. Otherwise, we return False after the loop.
+The time complexity is O(n + m), where n and m are the lengths of s1 and s2, since each map comparison checks at most 26 lowercase letters.
+The space complexity is O(1), since each map holds at most 26 keys.
+"""
