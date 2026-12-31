@@ -1,29 +1,26 @@
 """
-Given a string s, find the length of the longest substring without repeating characters.
+Given a string s, find the length of the longest substring without duplicate characters.
 """
 
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        charSet = set()
-        l = 0
+        q = deque()
         res = 0
-
-        for r in range(len(s)):
-            while s[r] in charSet: # remove left pointer values into s[r] is out of the charSet
-                charSet.remove(s[l])
-                l += 1
-            charSet.add(s[r])
-            res = max(res, r - l + 1)
+        for c in s:
+            while c in q:
+                q.popleft()
+            q.append(c)
+            res = max(res, len(q))
 
         return res
 
 """
-this solution makes use of a sliding window.
-the way this works is we initialize a left and right pointer, the left starts at 0 and the right continuously increments.
-as the right pointer goes through the list, if the character is unique we add it to our charSet and calculate a new result.
-once a duplicate character is found in our set, we remove the character at the left pointer until the duplicate character (at r) is gone. 
-we continuously update the left pointer to shrink the window as this is happening.
-as these two results ebb and flow we continue to update our result with the max between the current result and size of current window.
-once the loop completes we return our result.
-this solution runs in O(n) linear time.
+this solution uses a sliding window, with a deque holding the characters of the current window in order.
+we walk through s one character at a time. before adding c to the right end of the window,
+we pop characters off the left end until c is no longer in the deque, which guarantees the window stays duplicate free.
+since the deque only ever holds the current window, its length is the window size, so we update res with max(res, len(q)) after every append.
+once the loop completes, res holds the longest duplicate free window seen.
+time complexity is O(n * min(n, m)), where m is the size of the character set: each character is appended and popped at most once,
+but each `c in q` check scans the deque, which can hold up to min(n, m) characters.
+space complexity is O(min(n, m)) for the deque.
 """

@@ -22,7 +22,8 @@ question, solution, and difficulty; you document it and write the explanation.
 ## Repeat problems
 
 - Before adding a problem, check whether its number or title already exists in any difficulty directory.
-- Replace the existing solution if the new one adds anything meaningful or removes
-  redundancy (e.g. unneeded guards, imports, or comments). Otherwise, leave it and tell me why.
-- When replacing, update the explanation to match and commit only what changed,
-  usually `code for <number>` then `explanation for <number>`.
+- Always replace the existing file fully with the new paste: question, solution, and a
+  rewritten explanation. If the new solution regresses (e.g. worse complexity), say so
+  after committing.
+- Commit only what changed, using the usual messages in order (`file for`, `code for`,
+  `explanation for`).
